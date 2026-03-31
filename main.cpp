@@ -1,12 +1,27 @@
 #include<iostream>
+#include<vector>
+#include<algorithm>
 
-class get_sum
+struct Counter
 {
-public:
-	bool operator()(int value)
+	void operator()(int value)
 	{
-		return value % 3 == 0;
+		if (value % 3 == 0)
+		{
+			sum += value;
+			count++;
+		}
 	}
+	int get_sum() const
+	{
+		return sum;
+	}
+	int get_count() const
+	{
+		return count;
+	}
+	int sum = 0;
+	int count = 0;
 };
 
 void Print(int* arr, int size)
@@ -20,28 +35,10 @@ void Print(int* arr, int size)
 	std::cout << std::endl;
 }
 
-void Function(int* arr, int size, get_sum functor)
-{
-	int sum = 0, count = 0;
-	for (int i = 0; i < size; ++i)
-	{
-		if (functor(arr[i]))
-		{
-			sum += arr[i];
-			count++;
-		}
-	}
-	std::cout << "[OUT]: get_sum() = " << sum << std::endl;
-
-	std::cout << "[OUT] get_count() = "<<count << std::endl;
-}
-
 int main()
 {
-	const int size = 6;
-	int arr[size] = { 4,1,3,6,25,54 };
-
-	std::cout << "[IN]: ";
-	Print(arr, size);
-	Function(arr, size, get_sum());
+	std::vector<int> numbers = { 4, 1, 3, 6, 25, 54 };
+	Counter counter = std::for_each(numbers.begin(), numbers.end(), Counter());
+	std::cout << "[OUT]: get_sum() = " << counter.get_sum() << std::endl;
+	std::cout << "[OUT]: get_count() = " << counter.get_count() << std::endl;
 }
